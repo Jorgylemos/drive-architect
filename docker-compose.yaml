@@ -16,13 +16,12 @@ services:
       retries: 5
 
  gdrive:
+    container_name: gdrive
     build:
       context: ./gdrive_arch
       dockerfile: Dockerfile
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/gdrive_db
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: root
+    env_file:
+      - ./gdrive_arch/.env
     depends_on:
       postgres:
         condition: service_healthy

@@ -5,10 +5,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import backend.app.application.FolderService;
+import backend.app.domain.folder.FolderRequestDTO;
 import lombok.RequiredArgsConstructor;
 
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,13 +22,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RequiredArgsConstructor
 public class FolderController {
 
-	@PostMapping("/folders")
-	public ResponseEntity<String> createFolder(@RequestBody String entity) {
-		try {
+	private final FolderService folderService;
 
-			return ResponseEntity.ok("Hello, World");
+	@PostMapping("/folders")
+	public ResponseEntity<String> createFolder(@RequestBody FolderRequestDTO data) {
+		try {
+			String folder = folderService.createFolder(data);
+			return ResponseEntity.status(HttpStatus.CREATED).body(folder);
 		} catch (Exception e) {
-			return null;
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Ocurred an error");
 		}
 	}
 
@@ -41,7 +46,7 @@ public class FolderController {
 		return new String();
 	}
 
-	@GetMapping("/files/changes/")
+	@GetMapping("/files/changes")
 	public String syncFile(@RequestParam String since) {
 		return new String();
 	}
