@@ -1,7 +1,6 @@
 package backend.app.application;
 
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
 import lombok.RequiredArgsConstructor;
 
@@ -9,6 +8,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class FileService {
 
-	public MultipartFile createFile() {
+	public void createFile() {
 	}
 }

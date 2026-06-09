@@ -1,0 +1,37 @@
+services:
+
+ postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - n_backend
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U admin" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+ gdrive:
+    build:
+      context: ./gdrive_arch
+      dockerfile: Dockerfile
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/gdrive_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - n_backend
+    restart: on-failure
+
+networks:
+  n_backend:
+
+volumes:
+  postgres_data:

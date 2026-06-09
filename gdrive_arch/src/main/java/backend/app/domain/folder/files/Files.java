@@ -3,10 +3,13 @@ package backend.app.domain.folder.files;
 import java.util.Date;
 import java.util.UUID;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,8 +19,7 @@ import lombok.Setter;
 enum Status {
 	ACTIVE,
 	PENDING,
-	INACTIVE,
-	COMPLETED
+	UPLOADED
 };
 
 @Entity
@@ -28,18 +30,24 @@ enum Status {
 @NoArgsConstructor
 public class Files {
 	@Id
-	@GeneratedValue
-	UUID id;
+	@GeneratedValue(strategy = GenerationType.UUID)
+	private UUID id;
 
-	@ManyToOne
-	UUID onwerId;
+	@Column(name = "owner_id")
+	private UUID onwerId;
 
-	@ManyToOne
-	UUID folderId;
+	@Column(name = "folder_id")
+	private UUID folderId;
 
-	String filename;
-	String mimeType;
-	Long size;
-	Date createdAt;
-	Status status;
+	private String filename;
+	private String mimeType;
+	private Long size;
+	private Date createdAt;
+
+	@Enumerated(EnumType.STRING)
+	private Status status;
+
+	public void changeStatus(Status value) {
+		this.status = value;
+	}
 }

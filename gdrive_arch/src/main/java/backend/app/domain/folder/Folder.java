@@ -2,6 +2,7 @@ package backend.app.domain.folder;
 
 import java.util.UUID;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,8 +22,13 @@ import lombok.Setter;
 public class Folder {
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
-	UUID id;
+	private UUID id;
 
-	String name;
-	UUID parent_id = null;
+	private String name;
+
+	@Column(name = "users")
+	private UUID owner_id;
+
+	private UUID parent_id = null;
+
 }
