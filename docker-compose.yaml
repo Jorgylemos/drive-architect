@@ -1,36 +1,53 @@
 services:
 
- postgres:
+ db:
+    container_name: db
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: root
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: root
+      POSTGRES_DB: gdrive_db
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./gdrive_arch/src/main/resources/db:/docker-entrypoint-initdb.d
     networks:
-      - n_backend
+      - my-network
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U admin" ]
-      interval: 30s
-      timeout: 10s
-      retries: 5
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 3m
 
  gdrive:
     container_name: gdrive
     build:
       context: ./gdrive_arch
       dockerfile: Dockerfile
-    env_file:
-      - ./gdrive_arch/.env
     depends_on:
-      postgres:
+      db:
         condition: service_healthy
     networks:
-      - n_backend
+      - my-network
     restart: on-failure
 
+ nginx:
+    image: nginx:latest
+    container_name: nginx
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - 80:80
+    volumes:
+      - ./nginx:/etc/nginx/
+    depends_on:
+      - gdrive
+    networks:
+      - my-network
+
 networks:
-  n_backend:
+  my-network:
 
 volumes:
   postgres_data:

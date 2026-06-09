@@ -33,10 +33,8 @@ public class Files {
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 
-	@Column(name = "owner_id")
 	private UUID onwerId;
 
-	@Column(name = "folder_id")
 	private UUID folderId;
 
 	private String filename;

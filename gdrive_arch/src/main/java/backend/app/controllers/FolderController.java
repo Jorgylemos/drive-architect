@@ -18,20 +18,16 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
-@RequestMapping(path = "/api")
+@RequestMapping(path = "/folders")
 @RequiredArgsConstructor
 public class FolderController {
 
 	private final FolderService folderService;
 
-	@PostMapping("/folders")
+	@PostMapping
 	public ResponseEntity<String> createFolder(@RequestBody FolderRequestDTO data) {
-		try {
-			String folder = folderService.createFolder(data);
-			return ResponseEntity.status(HttpStatus.CREATED).body(folder);
-		} catch (Exception e) {
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Ocurred an error");
-		}
+		String folder = folderService.createFolder(data);
+		return ResponseEntity.status(HttpStatus.CREATED).body(folder);
 	}
 
 	@PostMapping("/files")
