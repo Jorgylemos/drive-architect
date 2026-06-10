@@ -26,7 +26,7 @@ CREATE TABLE folders(
 CREATE TABLE files(
 	id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 	owner_id UUID NOT NULL,
-	folder_id UUID NOT NULL,
+	folder_id UUID,
 	filename VARCHAR(60),
 	mime_type VARCHAR(60),
 	size INTEGER NOT NULL,
