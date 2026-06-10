@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 import org.slf4j.Logger;
 
@@ -16,6 +18,7 @@ import backend.app.infra.repositrories.FolderRepository;
 import lombok.RequiredArgsConstructor;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.endpoints.internal.Value.Bool;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 @Service
@@ -63,12 +66,27 @@ public class FolderService {
 		return folder.name();
 	}
 
+	public String updateFolder(UUID id, String name, UUID parentId) {
+
+		Boolean isChild = this.folderRepository.findById(parentId)
+				.map(folder -> folder.getId().equals(parentId))
+				.orElse(false);
+
+		if (isChild) {
+			throw new FolderAlreadyExistsException("Folder already exists");
+		}
+
+		return name;
+
+	}
+
 	public List<FolderResponseDTO> listAllFolders() {
 		return this.folderRepository.findAll()
 				.stream()
 				.map((folder) -> this.folderMapper.toDto(folder))
 				.toList();
 	}
+
 }
 
 /*

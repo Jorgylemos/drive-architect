@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping(path = "/folders")
@@ -30,6 +31,13 @@ public class FolderController {
 	public ResponseEntity<String> createFolder(@RequestBody FolderRequestDTO data) {
 		String folder = this.folderService.createFolder(data);
 		return ResponseEntity.status(HttpStatus.CREATED).body(folder);
+	}
+
+	@PutMapping
+	public ResponseEntity<String> updateFolder(@RequestBody FolderRequestDTO data) {
+		String folder = this.folderService.updateFolder(data.id(), data.name(), data.parentId());
+
+		return ResponseEntity.status(HttpStatus.ACCEPTED).body(folder);
 	}
 
 	@PostMapping("/files")

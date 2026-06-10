@@ -14,4 +14,15 @@ public interface FolderRepository extends JpaRepository<Folder, UUID> {
 	@Query("SELECT f FROM Folder f WHERE f.name = :name")
 	Optional<Folder> findByName(@Param("name") String name);
 
+	/*
+	 * Verifica se existe uma outra pasta (f.id != :id)
+	 * com o mesmo nome (f.name = :name)
+	 * dentro do mesmo pai(f.parentId = parentId)
+	 */
+	@Query("SELECT COUNT(f) > 0 FROM Folder f WHERE f.name = :name AND f.parentId = :parentId AND f.id != :id")
+	Boolean existsFolderByNameAndParentId(@Param("name") String name, @Param("parentId") UUID parentId,
+			@Param("id") UUID id);
+
+	@Query("SELECT f FROM Folder f WHERE f.parentId = :parentId")
+	Optional<Folder> findByParentId(@Param("parentId") UUID parentId);
 }
