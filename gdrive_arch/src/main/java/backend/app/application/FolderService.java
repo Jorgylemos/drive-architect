@@ -1,11 +1,7 @@
 package backend.app.application;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
-
 import org.slf4j.Logger;
 
 import backend.app.domain.folder.Folder;
@@ -27,9 +23,7 @@ public class FolderService {
 	@Value("${aws.bucket.name}")
 	private String bucketName;
 
-	@Autowired
-	private FolderMapper folderMapper;
-
+	private final FolderMapper folderMapper;
 	private final FolderRepository folderRepository;
 	private final S3Client s3Client;
 
@@ -43,6 +37,10 @@ public class FolderService {
 
 		String folderKey = folder.name().endsWith("/") ? folder.name() : folder.name() + "/";
 
+		this.newFolder = folderMapper.toEntity(folder);
+
+		folderRepository.save(newFolder);
+
 		PutObjectRequest objectRequest = PutObjectRequest.builder()
 				.bucket(bucketName)
 				.key(folderKey)
@@ -52,7 +50,7 @@ public class FolderService {
 
 		if (folder.parentId() != null) {
 			this.newFolder = folderMapper.toEntity(folder);
-			this.newFolder.setParentId(folder.id());
+			this.newFolder.setParentId(folder.parentId());
 		} else {
 			this.newFolder = folderMapper.toEntity(folder);
 		}

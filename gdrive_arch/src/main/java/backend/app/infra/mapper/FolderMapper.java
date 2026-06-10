@@ -13,14 +13,17 @@ public interface FolderMapper {
 	@Mappings({
 			@Mapping(target = "id", ignore = true),
 			@Mapping(target = "name", source = "name"),
-			@Mapping(target = "ownerId", ignore = true),
-			@Mapping(target = "parentId", ignore = true)
+			@Mapping(target = "ownerId", source = "ownerId"),
+			@Mapping(target = "parentId", source = "parentId")
 	})
 	Folder toEntity(FolderRequestDTO dto);
 
-	@Mappings({
-			@Mapping(target = "name", source = "name")
-	})
-
-	FolderRequestDTO toDto(Folder folder);
+	/*
+	 * @Mappings({
+	 * 
+	 * @Mapping(target = "name", source = "name")
+	 * })
+	 * 
+	 * FolderRequestDTO toDto(Folder folder);
+	 */
 }

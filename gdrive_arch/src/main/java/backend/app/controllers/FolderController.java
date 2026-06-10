@@ -26,7 +26,7 @@ public class FolderController {
 
 	@PostMapping
 	public ResponseEntity<String> createFolder(@RequestBody FolderRequestDTO data) {
-		String folder = folderService.createFolder(data);
+		String folder = this.folderService.createFolder(data);
 		return ResponseEntity.status(HttpStatus.CREATED).body(folder);
 	}
 
