@@ -18,7 +18,8 @@ CREATE TABLE folders(
 	name VARCHAR(60),
 	owner_id UUID NOT NULL,
 	parent_id UUID,
-	
+
+	CONSTRAINT fk_folders_parent FOREIGN KEY (parent_id) REFERENCES folders (id) ON DELETE CASCADE
 --	CONSTRAINT fk_folders_owner FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
 );
 

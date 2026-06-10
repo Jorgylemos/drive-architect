@@ -7,8 +7,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import backend.app.application.FolderService;
 import backend.app.domain.folder.FolderRequestDTO;
+import backend.app.domain.folder.FolderResponseDTO;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
@@ -35,6 +37,13 @@ public class FolderController {
 		// TODO: process POST request
 
 		return entity;
+	}
+
+	@GetMapping
+	public ResponseEntity<List<FolderResponseDTO>> getMethodName() {
+		List<FolderResponseDTO> folders = this.folderService.listAllFolders();
+
+		return ResponseEntity.status(HttpStatus.ACCEPTED).body(folders);
 	}
 
 	@GetMapping("/files/{file_id}/download")

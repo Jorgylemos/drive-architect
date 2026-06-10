@@ -2,10 +2,14 @@ package backend.app.application;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+
 import org.slf4j.Logger;
 
 import backend.app.domain.folder.Folder;
 import backend.app.domain.folder.FolderRequestDTO;
+import backend.app.domain.folder.FolderResponseDTO;
 import backend.app.domain.folder.exceptions.FolderAlreadyExistsException;
 import backend.app.infra.mapper.FolderMapper;
 import backend.app.infra.repositrories.FolderRepository;
@@ -35,19 +39,18 @@ public class FolderService {
 			throw new FolderAlreadyExistsException("Folder Already Exists");
 		}
 
-		String folderKey = folder.name().endsWith("/") ? folder.name() : folder.name() + "/";
+		// String folderKey = folder.name().endsWith("/") ? folder.name() :
+		// folder.name() + "/";
 
-		this.newFolder = folderMapper.toEntity(folder);
-
-		folderRepository.save(newFolder);
-
-		PutObjectRequest objectRequest = PutObjectRequest.builder()
-				.bucket(bucketName)
-				.key(folderKey)
-				.build();
-
-		s3Client.putObject(objectRequest, RequestBody.empty());
-
+		/*
+		 * PutObjectRequest objectRequest = PutObjectRequest.builder()
+		 * .bucket(bucketName)
+		 * .key(folderKey)
+		 * .build();
+		 * 
+		 * s3Client.putObject(objectRequest, RequestBody.empty());
+		 * 
+		 */
 		if (folder.parentId() != null) {
 			this.newFolder = folderMapper.toEntity(folder);
 			this.newFolder.setParentId(folder.parentId());
@@ -58,6 +61,13 @@ public class FolderService {
 		folderRepository.save(this.newFolder);
 
 		return folder.name();
+	}
+
+	public List<FolderResponseDTO> listAllFolders() {
+		return this.folderRepository.findAll()
+				.stream()
+				.map((folder) -> this.folderMapper.toDto(folder))
+				.toList();
 	}
 }
 
