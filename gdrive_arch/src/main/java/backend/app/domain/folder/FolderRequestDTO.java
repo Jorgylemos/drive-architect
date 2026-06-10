@@ -1,7 +1,11 @@
 package backend.app.domain.folder;
 
+import java.util.UUID;
+
 import jakarta.validation.constraints.NotNull;
 
 public record FolderRequestDTO(
-		@NotNull(message = "Folder name can't empty") String name) {
+		UUID id,
+		@NotNull(message = "Folder name can't empty") String name,
+		UUID parentId) {
 }
