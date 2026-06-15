@@ -4,8 +4,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 
 import org.slf4j.Logger;
 
@@ -18,7 +16,6 @@ import backend.app.infra.repositrories.FolderRepository;
 import lombok.RequiredArgsConstructor;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.endpoints.internal.Value.Bool;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 @Service
@@ -42,18 +39,15 @@ public class FolderService {
 			throw new FolderAlreadyExistsException("Folder Already Exists");
 		}
 
-		// String folderKey = folder.name().endsWith("/") ? folder.name() :
-		// folder.name() + "/";
+		String folderKey = folder.name().endsWith("/") ? folder.name() : folder.name() + "/";
 
-		/*
-		 * PutObjectRequest objectRequest = PutObjectRequest.builder()
-		 * .bucket(bucketName)
-		 * .key(folderKey)
-		 * .build();
-		 * 
-		 * s3Client.putObject(objectRequest, RequestBody.empty());
-		 * 
-		 */
+		PutObjectRequest objectRequest = PutObjectRequest.builder()
+				.bucket(this.bucketName)
+				.key(folderKey)
+				.build();
+
+		s3Client.putObject(objectRequest, RequestBody.empty());
+
 		if (folder.parentId() != null) {
 			this.newFolder = folderMapper.toEntity(folder);
 			this.newFolder.setParentId(folder.parentId());
@@ -66,17 +60,24 @@ public class FolderService {
 		return folder.name();
 	}
 
-	public String updateFolder(UUID id, String name, UUID parentId) {
+	public String updateFolder(FolderRequestDTO data) {
 
-		Boolean isChild = this.folderRepository.findById(parentId)
-				.map(folder -> folder.getId().equals(parentId))
-				.orElse(false);
+		Boolean alreadyExists = this.folderRepository.existsFolderByNameAndParentId(data.name(),
+				data.parentId(),
+				data.id());
 
-		if (isChild) {
+		if (alreadyExists) {
 			throw new FolderAlreadyExistsException("Folder already exists");
 		}
 
-		return name;
+		Folder folder = this.folderRepository.findById(data.id())
+				.orElseThrow(() -> new RuntimeException("Folder Not Found"));
+
+		folder.setName(data.name());
+
+		this.folderRepository.save(folder);
+
+		return folder.getName();
 
 	}
 

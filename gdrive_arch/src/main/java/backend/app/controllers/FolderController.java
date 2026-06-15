@@ -35,7 +35,7 @@ public class FolderController {
 
 	@PutMapping
 	public ResponseEntity<String> updateFolder(@RequestBody FolderRequestDTO data) {
-		String folder = this.folderService.updateFolder(data.id(), data.name(), data.parentId());
+		String folder = this.folderService.updateFolder(data);
 
 		return ResponseEntity.status(HttpStatus.ACCEPTED).body(folder);
 	}

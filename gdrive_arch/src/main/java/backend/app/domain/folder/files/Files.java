@@ -3,7 +3,6 @@ package backend.app.domain.folder.files;
 import java.util.Date;
 import java.util.UUID;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -33,7 +32,7 @@ public class Files {
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 
-	private UUID onwerId;
+	private UUID ownerId;
 
 	private UUID folderId;
 

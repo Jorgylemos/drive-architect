@@ -1,9 +1,13 @@
 package backend.app.domain.folder.files;
 
+import java.util.UUID;
+
 import jakarta.validation.constraints.NotNull;
 
 // Files Metadata
 public record FilesRequestDTO(
+		@NotNull(message = "Owner Id can't empty") UUID ownerId,
+		@NotNull(message = "Folder Id can't empty") UUID folderid,
 		@NotNull(message = "Filename can't empty") String filename,
 		@NotNull(message = "Mimetype can't empty") String mimeType,
 		@NotNull(message = "Size can't empty") Long size) {
