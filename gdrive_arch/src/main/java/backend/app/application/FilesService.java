@@ -11,7 +11,7 @@ import backend.app.domain.folder.files.Files;
 import backend.app.domain.folder.files.FilesRequestDTO;
 import backend.app.domain.folder.files.FilesResponseDTO;
 import backend.app.infra.mapper.FilesMapper;
-import backend.app.infra.repositrories.FilesRepository;
+import backend.app.infra.repositories.FilesRepository;
 import lombok.RequiredArgsConstructor;
 import software.amazon.awssdk.awscore.presigner.PresignedRequest;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;

@@ -1,4 +1,4 @@
-package backend.app.infra.repositrories;
+package backend.app.infra.repositories;
 
 import java.util.UUID;
 

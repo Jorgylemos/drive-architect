@@ -10,9 +10,11 @@ import backend.app.domain.folder.FolderRequestDTO;
 import backend.app.domain.folder.FolderResponseDTO;
 import backend.app.domain.folder.exceptions.FolderAlreadyExistsException;
 import backend.app.infra.mapper.FolderMapper;
-import backend.app.infra.repositrories.FolderRepository;
+import backend.app.infra.repositories.FolderRepository;
 import lombok.RequiredArgsConstructor;
+import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 @Service
 @RequiredArgsConstructor
@@ -29,25 +31,32 @@ public class FolderService {
 
 	private Folder newFolder;
 
+	String parentPrefix = "";
+
 	public String createFolder(FolderRequestDTO folder) {
+
+		Boolean alreadyExists = folder.parentId() != null
+			? this.folderRepositoryfolder.id())
+			: this.folderRepository.existsFolderByNameAndParentId(folder.name(), folder.id())
 
 		if (folderRepository.findByName(folder.name()).isPresent()) {
 			throw new FolderAlreadyExistsException("Folder Already Exists");
 		}
 
-		// String folderKey = folder.name().endsWith("/") ? folder.name() :
-		// folder.name() + "/";
+		String folderKey = folder.name().endsWith("/") ? folder.name() : folder.name() + "/";
 
-		// PutObjectRequest objectRequest = PutObjectRequest.builder()
-		// .bucket(this.bucketName)
-		// .key(folderKey)
-		// .build();
+		PutObjectRequest objectRequest = PutObjectRequest.builder()
+				.bucket(this.bucketName)
+				.key(folderKey)
+				.build();
 
-		// s3Client.putObject(objectRequest, RequestBody.empty());
+		s3Client.putObject(objectRequest, RequestBody.empty());
 
 		if (folder.parentId() != null) {
-			this.newFolder = folderMapper.toEntity(folder);
-			this.newFolder.setParentId(folder.parentId());
+
+
+			// this.newFolder = folderMapper.toEntity(folder);
+			// this.newFolder.setParentId(folder.parentId());
 		} else {
 			this.newFolder = folderMapper.toEntity(folder);
 		}
