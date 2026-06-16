@@ -1,7 +1,5 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
-CREATE TYPE file_status AS ENUM('ACTIVE', 'PENDING', 'UPLOADED');
-
 /*
 * CREATE TABLE users(
 	id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -29,9 +27,9 @@ CREATE TABLE files(
 	folder_id UUID,
 	filename VARCHAR(60),
 	mime_type VARCHAR(60),
-	size INTEGER NOT NULL,
-	created_at TIMESTAMP DEFAULT NOW(),
-	status file_status NOT NULL DEFAULT 'PENDING',
+	size BIGINT NOT NULL,
+	created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+	status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
 
 --	CONSTRAINT fk_files_owner FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE,
 	CONSTRAINT fk_files_folder FOREIGN KEY (folder_id) REFERENCES folders (id) ON DELETE CASCADE
