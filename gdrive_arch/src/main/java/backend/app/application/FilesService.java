@@ -1,10 +1,13 @@
 package backend.app.application;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import backend.app.domain.folder.exceptions.FileAlreadyExistsException;
 import backend.app.domain.folder.files.Files;
 import backend.app.domain.folder.files.FilesRequestDTO;
+import backend.app.domain.folder.files.FilesResponseDTO;
 import backend.app.infra.mapper.FilesMapper;
 import backend.app.infra.repositrories.FilesRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,8 +29,18 @@ public class FilesService {
 
 		Files newFile = mapper.toEntiy(file);
 
-		this.filesRepository.save(newFile);
+		System.out.println(newFile);
+
+		// this.filesRepository.save(newFile);
 	
 		return newFile;
+	}
+
+	public List<FilesResponseDTO> getFiles() {
+		return filesRepository.findAll()
+			.stream()
+			.map(file -> this.mapper.toDto(file))
+			.toList();
+		
 	}
 }
