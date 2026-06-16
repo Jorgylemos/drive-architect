@@ -29,9 +29,7 @@ public class FolderService {
 	private final FolderRepository folderRepository;
 	private final S3Client s3Client;
 
-	private Folder newFolder;
-
-	String parentPrefix = "";
+	private String folderKey;
 
 	public String createFolder(FolderRequestDTO folder) {
 
@@ -43,7 +41,19 @@ public class FolderService {
 			throw new FolderAlreadyExistsException("Folder Already Exists");
 		}
 
-		String folderKey = folder.name().endsWith("/") ? folder.name() : folder.name() + "/";
+		if (folder.parentId() != null) {
+			Folder parent = this.folderRepository.findById(folder.parentId())
+					.orElseThrow(() -> new RuntimeException("Parent Folder Not Found"));
+
+			folderKey = parent.getName() + "/" + folder.name() + "/";
+
+		} else {
+			folderKey = folder.name() + "/";
+
+		}
+
+		// String folderKey = folder.name().endsWith("/") ? folder.name() :
+		// folder.name() + "/";
 
 		PutObjectRequest objectRequest = PutObjectRequest.builder()
 				.bucket(this.bucketName)
@@ -52,9 +62,9 @@ public class FolderService {
 
 		s3Client.putObject(objectRequest, RequestBody.empty());
 
-		this.newFolder = this.folderMapper.toEntity(folder);
+		Folder newFolder = this.folderMapper.toEntity(folder);
 
-		folderRepository.save(this.newFolder);
+		folderRepository.save(newFolder);
 
 		return folder.name();
 	}
