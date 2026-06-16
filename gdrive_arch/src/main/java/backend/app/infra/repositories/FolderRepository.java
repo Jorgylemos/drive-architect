@@ -27,7 +27,7 @@ public interface FolderRepository extends JpaRepository<Folder, UUID> {
 	Boolean existsFolderByName(@Param("name") String name, @Param("parentId") UUID parentId);
 
 	@Query("SELECT COUNT(f) > 0 FROM Folder f WHERE f.name = :name AND f.parentId is NULL AND f.ownerId = :ownerId")
-	Boolean existeRootFolderByName(@Param("name") String name, @Param("parentId") UUID parentId, @Param("ownerId") UUID ownerId);
+	Boolean existsRootFolderByName(@Param("name") String name, @Param("ownerId") UUID ownerId);
 
 	@Query("SELECT f FROM Folder f WHERE f.parentId = :parentId")
 	Optional<Folder> findByParentId(@Param("parentId") UUID parentId);

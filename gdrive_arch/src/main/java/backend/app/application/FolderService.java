@@ -36,10 +36,10 @@ public class FolderService {
 	public String createFolder(FolderRequestDTO folder) {
 
 		Boolean alreadyExists = folder.parentId() != null
-			? this.folderRepositoryfolder.id())
-			: this.folderRepository.existsFolderByNameAndParentId(folder.name(), folder.id())
+				? this.folderRepository.existsFolderByName(folder.name(), folder.parentId())
+				: this.folderRepository.existsRootFolderByName(folder.name(), folder.ownerId());
 
-		if (folderRepository.findByName(folder.name()).isPresent()) {
+		if (alreadyExists) {
 			throw new FolderAlreadyExistsException("Folder Already Exists");
 		}
 
@@ -52,14 +52,7 @@ public class FolderService {
 
 		s3Client.putObject(objectRequest, RequestBody.empty());
 
-		if (folder.parentId() != null) {
-
-
-			// this.newFolder = folderMapper.toEntity(folder);
-			// this.newFolder.setParentId(folder.parentId());
-		} else {
-			this.newFolder = folderMapper.toEntity(folder);
-		}
+		this.newFolder = this.folderMapper.toEntity(folder);
 
 		folderRepository.save(this.newFolder);
 
