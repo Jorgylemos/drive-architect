@@ -15,12 +15,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-enum Status {
-	ACTIVE,
-	PENDING,
-	UPLOADED
-};
-
 @Entity
 @Table(name = "files")
 @Getter
@@ -28,6 +22,13 @@ enum Status {
 @AllArgsConstructor
 @NoArgsConstructor
 public class Files {
+
+	public enum Status {
+		ACTIVE,
+		PENDING,
+		UPLOADED
+	};
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
@@ -43,8 +44,4 @@ public class Files {
 
 	@Enumerated(EnumType.STRING)
 	private Status status;
-
-	public void changeStatus(Status value) {
-		this.status = value;
-	}
 }

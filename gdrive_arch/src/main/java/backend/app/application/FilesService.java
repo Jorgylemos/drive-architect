@@ -16,9 +16,9 @@ public class FilesService {
 	private final FilesMapper mapper;
 	private final FilesRepository filesRepository;
 
-	public void createFile(FilesRequestDTO file) {
+	public Files createFile(FilesRequestDTO file) {
 
-		Boolean fileExists = filesRepository.existsFilesByFilenameAndFolderId(file.filename(), file.folderid());
+		Boolean fileExists = filesRepository.existsFilesByFilenameAndFolderId(file.filename(), file.folderId());
 
 		if (fileExists) {
 			throw new FileAlreadyExistsException("File Already Exists");
@@ -27,5 +27,7 @@ public class FilesService {
 		Files newFile = mapper.toEntiy(file);
 
 		this.filesRepository.save(newFile);
+	
+		return newFile;
 	}
 }
