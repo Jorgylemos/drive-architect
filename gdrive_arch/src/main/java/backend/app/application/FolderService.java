@@ -52,9 +52,6 @@ public class FolderService {
 
 		}
 
-		// String folderKey = folder.name().endsWith("/") ? folder.name() :
-		// folder.name() + "/";
-
 		PutObjectRequest objectRequest = PutObjectRequest.builder()
 				.bucket(this.bucketName)
 				.key(folderKey)
