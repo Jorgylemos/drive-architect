@@ -28,34 +28,37 @@ public class FilesService {
 
 	public String createFile(FilesRequestDTO file) {
 
-		try (S3Presigner s3Presigner = S3Presigner.create()) {
-			Boolean fileExists = filesRepository.existsFilesByFilenameAndFolderId(file.filename(),
-					file.folderId());
+		// try (S3Presigner s3Presigner = S3Presigner.create()) {
+		Boolean fileExists = filesRepository.existsFilesByFilenameAndFolderId(file.filename(),
+				file.folderId());
 
-			if (fileExists) {
-				throw new FileAlreadyExistsException("File Already Exists");
-			}
-
-			Files newFile = filesMapper.toEntiy(file);
-
-			this.filesRepository.save(newFile);
-
-			PutObjectPresignRequest presignRequest = PutObjectPresignRequest.builder()
-					.signatureDuration(Duration.ofMinutes(10))
-					.build();
-
-			PresignedRequest presignedRequest = s3Presigner.presignPutObject(presignRequest);
-
-			String myUrl = presignedRequest.url().toString();
-
-			logger.info("Presigned URL: [{}]", myUrl);
-			logger.info("HTTP method: [{}]", presignedRequest.httpRequest().method());
-
-			return presignedRequest.url().toExternalForm();
-
-		} catch (Exception exception) {
-			throw exception;
+		if (fileExists) {
+			throw new FileAlreadyExistsException("File Already Exists");
 		}
+
+		Files newFile = filesMapper.toEntiy(file);
+
+		this.filesRepository.save(newFile);
+
+		// PutObjectPresignRequest presignRequest = PutObjectPresignRequest.builder()
+		// .signatureDuration(Duration.ofMinutes(10))
+		// .build();
+
+		// PresignedRequest presignedRequest =
+		// s3Presigner.presignPutObject(presignRequest);
+
+		// String myUrl = presignedRequest.url().toString();
+
+		// logger.info("Presigned URL: [{}]", myUrl);
+		// logger.info("HTTP method: [{}]", presignedRequest.httpRequest().method());
+
+		// return presignedRequest.url().toExternalForm();
+		return file.filename();
+		/*
+		 * } catch (Exception exception) {
+		 * throw exception;
+		 * }
+		 */
 	}
 
 	public List<FilesResponseDTO> getFiles() {

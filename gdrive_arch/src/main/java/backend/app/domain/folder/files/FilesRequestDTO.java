@@ -1,6 +1,5 @@
 package backend.app.domain.folder.files;
 
-import java.util.Date;
 import java.util.UUID;
 
 import backend.app.domain.folder.files.Files.Status;
@@ -13,6 +12,5 @@ public record FilesRequestDTO(
 		@NotNull(message = "Filename can't empty") String filename,
 		@NotNull(message = "Mimetype can't empty") String mimeType,
 		@NotNull(message = "Size can't empty") Long size,
-		@NotNull(message = "Status can't empty") Status status,
-		Date createdAt) {
+		@NotNull(message = "Status can't empty") Status status) {
 }

@@ -17,7 +17,8 @@ public interface FilesMapper {
 			@Mapping(target = "folderId", source = "folderId"),
 			@Mapping(target = "filename", source = "filename"),
 			@Mapping(target = "mimeType", source = "mimeType"),
-			@Mapping(target = "size", source = "size")
+			@Mapping(target = "size", source = "size"),
+			@Mapping(target = "status", source = "status")
 	})
 
 	Files toEntiy(FilesRequestDTO dto);

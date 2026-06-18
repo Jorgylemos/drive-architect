@@ -1,8 +1,13 @@
 package backend.app.domain.folder.files;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.UUID;
 
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.DynamicInsert;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -40,7 +45,10 @@ public class Files {
 	private String filename;
 	private String mimeType;
 	private Long size;
-	private Date createdAt;
+
+	@Column(name = "created_at", nullable = false, updatable = false)
+	@CreationTimestamp
+	private LocalDateTime createdAt;
 
 	@Enumerated(EnumType.STRING)
 	private Status status;
