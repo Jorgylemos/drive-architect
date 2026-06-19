@@ -1,7 +1,7 @@
 services:
 
  db:
-    container_name: db
+    container_name: postgres_contianer
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: postgres
@@ -45,6 +45,16 @@ services:
       - gdrive
     networks:
       - my-network
+
+ frontend:
+  container_name: frontend
+  build:
+    context: ./frontend
+    dockerfile: Dockerfile
+  ports:
+    - 3000:3000
+  depends_on:
+    - gdrive
 
 networks:
   my-network:

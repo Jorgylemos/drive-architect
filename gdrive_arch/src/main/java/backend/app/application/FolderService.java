@@ -1,6 +1,7 @@
 package backend.app.application;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -29,8 +30,6 @@ public class FolderService {
 	private final FolderRepository folderRepository;
 	private final S3Client s3Client;
 
-	private String folderKey;
-
 	public String createFolder(FolderRequestDTO folder) {
 
 		Boolean alreadyExists = folder.parentId() != null
@@ -41,16 +40,9 @@ public class FolderService {
 			throw new FolderAlreadyExistsException("Folder Already Exists");
 		}
 
-		if (folder.parentId() != null) {
-			Folder parent = this.folderRepository.findById(folder.parentId())
-					.orElseThrow(() -> new RuntimeException("Parent Folder Not Found"));
-
-			folderKey = parent.getName() + "/" + folder.name() + "/";
-
-		} else {
-			folderKey = folder.name() + "/";
-
-		}
+		String folderKey = folder.parentId() != null
+				? resolveFolderPath(folder.parentId()) + folder.name() + "/"
+				: folder.name();
 
 		PutObjectRequest objectRequest = PutObjectRequest.builder()
 				.bucket(this.bucketName)
@@ -92,6 +84,21 @@ public class FolderService {
 				.stream()
 				.map((folder) -> this.folderMapper.toDto(folder))
 				.toList();
+	}
+
+	public String resolveFolderPath(UUID folderId) {
+
+		Folder folder = this.folderRepository.findById(folderId)
+				.orElseThrow(() -> new RuntimeException("Folder Not Found"));
+
+		if (folder.getParentId() != null) {
+			Folder parent = this.folderRepository.findById(folder.getParentId())
+					.orElseThrow(() -> new RuntimeException("Parent Folder Not Found"));
+
+			return parent.getName() + "/" + folder.getName() + "/";
+		}
+
+		return folder.getName() + "/";
 	}
 
 }

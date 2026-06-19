@@ -1,0 +1,38 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+	/* Identidade da plataforma: roxo profundo + preto, com neutros que combinam */
+	--color-brand-50: #f6eef8;
+	--color-brand-100: #ecd9f0;
+	--color-brand-200: #d6aade;
+	--color-brand-300: #b96bc8;
+	--color-brand-400: #9b3aae;
+	--color-brand-500: #67106f; /* cor base pedida */
+	--color-brand-600: #560a5d;
+	--color-brand-700: #44094a;
+	--color-brand-800: #330638;
+	--color-brand-900: #210424;
+
+	--color-ink-900: #0a0a0c; /* preto que combina com o roxo (leve dessaturação) */
+	--color-ink-800: #15131a;
+	--color-ink-700: #211d28;
+	--color-ink-600: #383140;
+	--color-ink-400: #6b6470;
+	--color-ink-300: #948c9c;
+	--color-ink-200: #cfc8d6;
+	--color-ink-100: #e8e3ea;
+	--color-ink-50: #f7f5f8;
+
+	--font-display: "Manrope", "Inter", system-ui, sans-serif;
+	--font-sans: "Inter", system-ui, sans-serif;
+
+	--shadow-card: 0 1px 2px 0 rgb(10 10 12 / 0.04), 0 1px 8px -2px rgb(103 16 111 / 0.08);
+	--shadow-card-hover: 0 4px 16px -4px rgb(103 16 111 / 0.18), 0 2px 4px -2px rgb(10 10 12 / 0.06);
+}
+
+body {
+	font-family: var(--font-sans);
+	background-color: var(--color-ink-50);
+	color: var(--color-ink-900);
+}
