@@ -42,7 +42,7 @@ public class FolderService {
 
 		String folderKey = folder.parentId() != null
 				? resolveFolderPath(folder.parentId()) + folder.name() + "/"
-				: folder.name();
+				: folder.name() + "/";
 
 		PutObjectRequest objectRequest = PutObjectRequest.builder()
 				.bucket(this.bucketName)
