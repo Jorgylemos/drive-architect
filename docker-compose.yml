@@ -1,0 +1,79 @@
+services:
+  #  redis:
+  #    image: redis:8.6-alpine
+  #    container_name: redis
+  #
+  #    restart: unless-stopped
+  #
+  #    volumes:
+  #      - redis_data:/data
+  #
+  #    healthcheck:
+  #      test: ["CMD", "redis-cli", "ping"]
+  #      interval: 10s
+  #      timeout: 3s
+  #      retries: 5
+  #      start_period: 10s
+  #
+  #    networks:
+  #      - drive_app
+
+  db:
+    hostname: db
+    container_name: db
+    image: postgres:16
+    shm_size: 128mb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./schemas:/docker-entrypoint-initdb.d
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  user:
+    hostname: user
+    container_name: user
+    build:
+      context: ./services/user
+      dockerfile: Dockerfile
+    #    depends_on:
+    #      db:
+    #        condition: service_healthy
+    networks:
+      - drive_app
+    restart: on-failure
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - 80:80
+    volumes:
+      - ./nginx:/etc/nginx/
+    depends_on:
+      user:
+        condition: service_started
+    networks:
+      - drive_app
+
+networks:
+  drive_app:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local

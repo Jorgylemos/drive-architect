@@ -1,0 +1,176 @@
+openapi: 3.0.3
+
+info:
+  title: drive_app
+  description: |
+    Projeto teste para drive
+  version: 1.0.0
+
+servers:
+  - url: http://localhost/api/v1
+    description: Local (via Nginx)
+
+tags:
+  - name: User
+    description: Salvar dados de usuários
+
+paths:
+  /users:
+    get:
+      tags: [User]
+      summary: Listar usuários
+      operationId: listUsers
+      responses:
+        "200":
+          description: Lista de usuários
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArrUsersResponse"
+              example:
+                users:
+                  - id: "c1d23a8f-bcbf-4fb8-82d9-1610fcb82560"
+                    full_name: "João da Silva"
+                    display_name: "joaosilva"
+                    avatar_url: "https://cdn.example.com/avatars/c1d23a8f.png"
+                    biography: "Product designer apaixonado por UX."
+                    status: "active"
+                    created_at: "2026-01-15T10:00:00Z"
+                    updated_at: "2026-06-20T18:45:00Z"
+    post:
+      tags: [User]
+      summary: Inserir dados de usuário
+      description: |
+        Uso interno — chamado pelo auth service via evento `UserCreated` no momento do cadastro.
+        O `id` enviado deve ser o mesmo UUID gerado pelo auth service (auth.id = users.id).
+        Não deve ser exposto como rota pública sem validação de origem/autenticação.
+      operationId: insertUserData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRequest"
+            example:
+              id: "d1d24a8f-9c3e-4a2b-8f1d-7e5b6c9a0123"
+              full_name: "Maria da Silva"
+              display_name: "mariasilva"
+              avatar_url: "https://cdn.example.com/avatars/d1d24a8f.png"
+              biography: "Software Engineer"
+              status: "active"
+      responses:
+        "201":
+          description: Dados de usuário inseridos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+              example:
+                id: "d1d24a8f-9c3e-4a2b-8f1d-7e5b6c9a0123"
+                full_name: "Maria da Silva"
+                display_name: "mariasilva"
+                avatar_url: "https://cdn.example.com/avatars/d1d24a8f.png"
+                biography: "Software Engineer"
+                status: "active"
+                created_at: "2026-07-07T14:30:00Z"
+                updated_at: "2026-07-07T14:30:00Z"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: "a8ede2d0-1a0f-4b58-b7db-d2000dedd9c4"
+
+  responses:
+    BadRequest:
+      description: Dados inválidos
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            message: "full_name é obrigatório"
+
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "full_name é obrigatório"
+
+    UserRequest:
+      type: object
+      description: |
+        id deve ser o mesmo UUID gerado pelo auth service (auth.id = users.id)
+      required: [id, full_name, display_name]
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "d1d24a8f-9c3e-4a2b-8f1d-7e5b6c9a0123"
+        full_name:
+          type: string
+          example: "Maria da Silva"
+        display_name:
+          type: string
+          example: "mariasilva"
+        avatar_url:
+          type: string
+          format: uri
+          example: "https://cdn.example.com/avatars/d1d24a8f.png"
+        biography:
+          type: string
+          example: "Software Engineer"
+        status:
+          type: string
+          enum: [active, deactivated, suspended]
+          example: "active"
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "d1d24a8f-9c3e-4a2b-8f1d-7e5b6c9a0123"
+        full_name:
+          type: string
+          example: "Maria da Silva"
+        display_name:
+          type: string
+          example: "mariasilva"
+        avatar_url:
+          type: string
+          format: uri
+          example: "https://cdn.example.com/avatars/d1d24a8f.png"
+        biography:
+          type: string
+          example: "Software Engineer"
+        status:
+          type: string
+          enum: [active, deactivated, suspended]
+          example: "active"
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-07-07T14:30:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-07-07T14:30:00Z"
+
+    ArrUsersResponse:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserResponse"
