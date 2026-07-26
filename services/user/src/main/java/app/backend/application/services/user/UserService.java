@@ -15,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class 	UserService implements UserServiceImpl {
+public class UserService implements UserServiceImpl {
 
 	private final UserMapper mapper;
 	private final UserJpaRepository repository;
@@ -23,6 +23,8 @@ public class 	UserService implements UserServiceImpl {
 	public User create(UserRequestDTO data) {
 		boolean userAlreadyExists = (data.id() != null && repository.existsById(data.id())) ||
 				Boolean.TRUE.equals(repository.existsByUsername(data.displayName()));
+
+		System.out.println(userAlreadyExists);
 
 		if (userAlreadyExists) {
 			throw new IllegalStateException("User Already Exists");

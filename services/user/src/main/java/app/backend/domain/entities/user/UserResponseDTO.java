@@ -3,7 +3,7 @@ package app.backend.domain.entities.user;
 import java.util.Date;
 import java.util.UUID;
 
-import app.backend.domain.entities.user.User.UserStatus;
+import app.backend.domain.entities.user.User.Status;
 
 public record UserResponseDTO(
 		UUID id,
@@ -11,7 +11,7 @@ public record UserResponseDTO(
 		String displayName,
 		String avatarUrl,
 		String biography,
-		UserStatus status,
+		Status status,
 		Date createdAt,
 		Date updatedAt) {
 }

@@ -11,7 +11,7 @@ import app.backend.domain.entities.user.UserResponseDTO;
 @Mapper(componentModel = "spring")
 public interface UserMapper {
 	@Mappings({
-			@Mapping(target = "id", ignore = true),
+			@Mapping(target = "id", source = "id"),
 			@Mapping(target = "fullName", source = "fullName"),
 			@Mapping(target = "displayName", source = "displayName"),
 			@Mapping(target = "avatarUrl", source = "avatarUrl"),

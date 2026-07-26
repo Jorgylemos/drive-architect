@@ -1,11 +1,14 @@
 package app.backend.domain.entities.user;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
+import org.hibernate.annotations.CreationTimestamp;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
@@ -22,14 +25,13 @@ import lombok.Setter;
 @AllArgsConstructor
 public class User {
 
-	public enum UserStatus {
-		active,
-		deactivated,
-		suspended
-	}
+	public enum Status {
+		ACTIVE,
+		DEACTIVATED,
+		SUSPENDED
+	};
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 
 	@NotBlank(message = "Nome completo é obrigatório")
@@ -42,10 +44,14 @@ public class User {
 
 	private String biography;
 
-	@NotBlank(message = "Status undefined, try again")
-	private UserStatus status;
+	@Enumerated(EnumType.STRING)
+	private Status status;
 
-	private Date createdAt;
+	@Column(name = "created_at", nullable = false, updatable = false)
+	@CreationTimestamp
+	private LocalDateTime createdAt;
 
-	private Date updatedAt;
+	@Column(name = "updated_at", nullable = false, updatable = true)
+	@CreationTimestamp
+	private LocalDateTime updatedAt;
 }

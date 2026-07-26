@@ -7,32 +7,31 @@ import app.backend.application.services.user.UserService;
 import app.backend.domain.entities.user.User;
 import app.backend.domain.entities.user.UserRequestDTO;
 import app.backend.domain.entities.user.UserResponseDTO;
+import lombok.RequiredArgsConstructor;
 
-import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/users")
+@RequiredArgsConstructor
 public class UserController {
 
-	private UserService userService;
+	private final UserService userService;
 
 	// Temporary Method, no production.
-	@GetMapping
-	public ResponseEntity<List<UserResponseDTO>> listAllUsers() {
+	// @GetMapping
+	// public ResponseEntity<List<UserResponseDTO>> listAllUsers() {
 
-		List<UserResponseDTO> users = userService.listAllUsers();
+	// List<UserResponseDTO> users = userService.listAllUsers();
 
-		return ResponseEntity.ok(users);
-	}
+	// return ResponseEntity.ok(users);
+	// }
 
 	@GetMapping("/{id}")
 	public ResponseEntity<UserResponseDTO> getUserData(@PathVariable UUID id) {
@@ -56,19 +55,20 @@ public class UserController {
 		return ResponseEntity.ok(user);
 	}
 
-	@PutMapping
-	public ResponseEntity<User> updateUserDAta(@RequestBody UserRequestDTO data) {
+	// @PutMapping
+	// public ResponseEntity<User> updateUserDAta(@RequestBody UserRequestDTO data)
+	// {
 
-		User user = userService.update(data);
+	// User user = userService.update(data);
 
-		return ResponseEntity.ok(user);
-	}
+	// return ResponseEntity.ok(user);
+	// }
 
-	@DeleteMapping("/{id}")
-	public ResponseEntity<String> deleteUserData(@PathVariable UUID id) {
-		userService.delete(id);
+	// @DeleteMapping("/{id}")
+	// public ResponseEntity<String> deleteUserData(@PathVariable UUID id) {
+	// userService.delete(id);
 
-		return ResponseEntity.ok("User Deleted");
-	}
+	// return ResponseEntity.ok("User Deleted");
+	// }
 
 }

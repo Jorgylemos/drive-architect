@@ -1,4 +1,4 @@
-package app.backend.domain.entities.user.subscriptions;
+package app.backend.domain.entities.subscriptions;
 
 import java.math.BigInteger;
 import java.util.Date;
