@@ -30,7 +30,7 @@ public class RegisterUserCommandHandler {
 
 		newUser.addDomainEvent(new UserRegisteredEvent(newUser.getId(), newUser.getFullName()));
 
-		// repository.save(newUser);
+		repository.save(newUser);
 
 		for (Object event : newUser.getDomainEvents()) {
 			eventDispatcher.dispatch(event);
