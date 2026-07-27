@@ -26,7 +26,7 @@ public class UserController {
 	private final RegisterUserCommandHandler register;
 	private final FindUserQueryHandler findUserHandler;
 
-	@GetMapping("/${id}")
+	@GetMapping("/{id}")
 	public ResponseEntity<UserResponseDTO> getMethodName(@PathVariable UUID id) {
 		UserResponseDTO response = findUserHandler.handle(id);
 

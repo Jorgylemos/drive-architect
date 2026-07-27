@@ -15,6 +15,7 @@ public class RegisterUserCommandHandler {
 
 	private final UserRepository repository;
 	private final UserMapper mapper;
+
 	private final EventDispatcher eventDispatcher;
 
 	public void handle(RegisterUserCommand command) {
