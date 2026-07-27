@@ -1,5 +1,6 @@
 package backend.app.IdentityManager.infra.persistence;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.stereotype.Component;
@@ -27,5 +28,10 @@ public class UserRepositoryImpl implements UserRepository {
 	@Override
 	public boolean existsById(UUID id) {
 		return jpaRepository.existsById(id);
+	}
+
+	@Override
+	public Optional<User> findById(UUID id) {
+		return jpaRepository.findById(id);
 	}
 }
