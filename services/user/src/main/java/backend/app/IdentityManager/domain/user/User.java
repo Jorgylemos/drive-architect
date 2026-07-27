@@ -1,6 +1,8 @@
 package backend.app.IdentityManager.domain.user;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -13,6 +15,7 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -63,4 +66,19 @@ public class User {
 	@Column(name = "updated_at", nullable = false, updatable = true)
 	@CreationTimestamp
 	private LocalDateTime updatedAt;
+
+	@Transient // Para o JPA ignorar esta propriedade
+	private List<Object> domainEvents = new ArrayList<>();
+
+	public void addDomainEvent(Object event) {
+		this.domainEvents.add(event);
+	}
+
+	public List<Object> getDomainEvents() {
+		return this.domainEvents;
+	}
+
+	public void clearEvents() {
+		this.domainEvents.clear();
+	}
 }
