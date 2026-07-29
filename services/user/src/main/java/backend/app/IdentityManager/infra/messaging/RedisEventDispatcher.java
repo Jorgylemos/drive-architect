@@ -17,13 +17,10 @@ public class RedisEventDispatcher {
 	private final ObjectMapper objectMapper;
 
 	@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
-	public void dispatch(Object event) {
+	public void dispatch(UserRegisteredEvent event) {
 		try {
 			String msgJson = this.objectMapper.writeValueAsString(event);
-
-			if (event instanceof UserRegisteredEvent) {
-				connection.async().publish("identity.user", msgJson);
-			}
+			connection.async().publish("identity.user", msgJson);
 		} catch (Exception e) {
 			throw new RuntimeException("Failed to serialize or publish domain event to Redis", e);
 		}
