@@ -1,12 +1,10 @@
 package backend.app.IdentityManager.application.commands.RegisterUser;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
-import backend.app.IdentityManager.domain.events.EventDispatcher;
-import backend.app.IdentityManager.domain.events.UserRegister.UserRegisteredEvent;
 import backend.app.IdentityManager.domain.repositories.UserRepository;
 import backend.app.IdentityManager.domain.user.User;
-import backend.app.IdentityManager.infra.mapper.UserMapper;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -14,9 +12,8 @@ import lombok.RequiredArgsConstructor;
 public class RegisterUserCommandHandler {
 
 	private final UserRepository repository;
-	private final UserMapper mapper;
 
-	private final EventDispatcher eventDispatcher;
+	private final ApplicationEventPublisher eventDispatcher;
 
 	public void handle(RegisterUserCommand command) {
 		boolean userAlreadyExists = (command.id != null && repository.existsById(command.id))
@@ -26,14 +23,17 @@ public class RegisterUserCommandHandler {
 			throw new IllegalArgumentException("User Already Exists");
 		}
 
-		User newUser = mapper.toEntity(command);
-
-		newUser.addDomainEvent(new UserRegisteredEvent(newUser.getId(), newUser.getFullName()));
+		User newUser = User.register(
+				command.id,
+				command.fullName,
+				command.displayName,
+				command.avatarUrl,
+				command.biography);
 
 		repository.save(newUser);
 
 		for (Object event : newUser.getDomainEvents()) {
-			eventDispatcher.dispatch(event);
+			eventDispatcher.publishEvent(event);
 		}
 
 		newUser.clearEvents();

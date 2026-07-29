@@ -1,7 +1,7 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE users (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
+    id UUID PRIMARY KEY DEFAULT,
     full_name VARCHAR(32) NOT NULL,
     display_name VARCHAR(18) NOT NULL,
     avatar_url TEXT,

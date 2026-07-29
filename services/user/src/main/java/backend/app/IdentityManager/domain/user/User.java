@@ -9,6 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import backend.app.IdentityManager.domain.events.UserRegister.UserRegisteredEvent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -28,6 +29,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class User {
+
 	public enum Status {
 		Active("active"),
 		Deactivated("deactivated"),
@@ -80,5 +82,25 @@ public class User {
 
 	public void clearEvents() {
 		this.domainEvents.clear();
+	}
+
+	public static User register(
+			UUID id,
+			String fullName,
+			String displayName,
+			String avatarUrl,
+			String biography) {
+
+		User user = new User();
+		user.setId(id);
+		user.setFullName(fullName);
+		user.setDisplayName(displayName);
+		user.setAvatarUrl(avatarUrl);
+		user.setBiography(biography);
+		user.setStatus(Status.Active);
+
+		user.addDomainEvent(new UserRegisteredEvent(id, fullName));
+
+		return user;
 	}
 }
