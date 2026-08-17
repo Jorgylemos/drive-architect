@@ -1,4 +1,4 @@
-package backend.app.IdentityManager.infra.config;
+package backend.app.shared.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

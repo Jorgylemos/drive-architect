@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import backend.app.IdentityManager.domain.repositories.UserRepository;
 import backend.app.IdentityManager.domain.user.User;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -15,6 +16,7 @@ public class RegisterUserCommandHandler {
 
 	private final ApplicationEventPublisher eventDispatcher;
 
+	@Transactional
 	public void handle(RegisterUserCommand command) {
 		boolean userAlreadyExists = (command.id != null && repository.existsById(command.id))
 				|| Boolean.TRUE.equals(repository.existsByUsername(command.displayName));

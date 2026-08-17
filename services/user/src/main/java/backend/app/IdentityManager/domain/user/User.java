@@ -30,6 +30,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class User {
 
+	
 	public enum Status {
 		Active("active"),
 		Deactivated("deactivated"),
